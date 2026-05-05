@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ذراع العقارية — نظام إدارة المحتوى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ذراع العقارية — نظام المحتوى
+   ألوان رسمية من ملف الهوية (Brand Guidelines 2025)
+   ============================================================ */
+:root{
+  --navy:#001E3C;
+  --navy-2:#0A2A4D;
+  --charcoal:#1F2A2C;
+  --gold:#C9A55E;
+  --gold-soft:#D9B97A;
+  --gold-dark:#A88845;
+  --blue:#648CAA;
+  --blue-soft:#8FAEC4;
+  --beige:#E9E4DB;
+  --beige-2:#F4EFE6;
+  --offwhite:#F8F8F8;
+  --white:#FFFFFF;
+  --text:#1F2A3B;
+  --text-muted:#6B7785;
+  --text-light:#9CA3AF;
+  --border:#E5E1D6;
+  --border-soft:#EFEAE0;
+  --success:#10b981;
+  --warning:#F59E0B;
+  --danger:#DC2626;
+  --shadow-sm:0 1px 3px rgba(0,30,60,0.06);
+  --shadow:0 4px 16px rgba(0,30,60,0.08);
+  --shadow-lg:0 12px 40px rgba(0,30,60,0.12);
+  --radius:14px;
+  --radius-sm:8px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Cairo',sans-serif;background:var(--offwhite);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ============================================================ App Shell ============================================================ */
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+
+/* ============================================================ Sidebar ============================================================ */
+.sidebar{
+  background:var(--navy);
+  color:var(--white);
+  position:sticky;top:0;
+  height:100vh;
+  overflow-y:auto;
+  display:flex;flex-direction:column;
+  border-left:1px solid rgba(255,255,255,0.05);
+}
+.sidebar-brand{
+  padding:22px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  display:flex;align-items:center;gap:14px;
+}
+.logo-mark{display:flex;align-items:flex-end;gap:3px;height:34px}
+.logo-mark span{background:var(--gold);width:5px;display:block;border-radius:1px}
+.logo-mark span:nth-child(1){height:65%}
+.logo-mark span:nth-child(2){height:42%}
+.logo-mark span:nth-child(3){height:90%}
+.logo-mark span:nth-child(4){height:35%}
+.logo-mark span:nth-child(5){height:70%}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text .ar{color:var(--white);font-size:17px;font-weight:800;letter-spacing:-0.3px}
+.brand-text .en{color:var(--gold);font-size:8.5px;letter-spacing:3.5px;font-weight:600;margin-top:3px}
+
+.sidebar-nav{padding:14px 0;flex:1}
+.sidebar-section-title{
+  padding:14px 20px 8px;
+  font-size:9.5px;letter-spacing:2.5px;color:var(--gold);
+  font-weight:700;text-transform:uppercase;
+}
+.nav-link{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 20px;
+  color:rgba(255,255,255,0.75);
+  font-size:14px;font-weight:500;
+  border-right:3px solid transparent;
+  transition:all .15s;
+  cursor:pointer;
+}
+.nav-link:hover{background:rgba(255,255,255,0.05);color:var(--white)}
+.nav-link.active{
+  background:rgba(201,165,94,0.1);
+  color:var(--white);
+  border-right-color:var(--gold);
+  font-weight:700;
+}
+.nav-icon{font-size:16px;width:22px;text-align:center}
+.nav-badge{
+  margin-right:auto;
+  background:var(--gold);color:var(--navy);
+  font-size:10px;font-weight:800;
+  padding:2px 7px;border-radius:10px;
+  min-width:20px;text-align:center;
+}
+
+.sidebar-footer{
+  padding:14px 16px;
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+.user-card{
+  background:rgba(255,255,255,0.05);
+  border-radius:10px;
+  padding:10px 12px;
+  display:flex;align-items:center;gap:10px;
+  cursor:pointer;
+  transition:background .15s;
+}
+.user-card:hover{background:rgba(255,255,255,0.08)}
+.user-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--gold);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;flex-shrink:0;
+}
+.user-info{flex:1;line-height:1.2;min-width:0}
+.user-name{color:var(--white);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-role{color:var(--gold);font-size:10px;font-weight:600;letter-spacing:1px}
+
+/* ============================================================ Main Area ============================================================ */
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  padding:14px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:40;
+  box-shadow:0 1px 0 rgba(0,30,60,0.02);
+}
+.topbar-left{display:flex;align-items:center;gap:14px;min-width:0}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted)}
+.crumbs .sep{color:var(--text-light)}
+.crumbs .current{color:var(--navy);font-weight:700}
+.page-title{font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-0.3px}
+
+.topbar-actions{display:flex;gap:8px;align-items:center}
+.save-status{
+  display:flex;align-items:center;gap:7px;
+  padding:0 10px;font-size:11px;color:var(--text-muted);font-weight:500;
+}
+.save-dot{width:7px;height:7px;border-radius:50%;background:var(--success);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+.content{padding:24px 28px 60px;flex:1;max-width:1300px;width:100%}
+
+/* ============================================================ Buttons ============================================================ */
+.btn{
+  border:none;cursor:pointer;font-family:inherit;font-weight:600;
+  transition:all .15s ease;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:8px;font-size:13px;
+}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--gold);color:var(--navy)}
+.btn-primary:hover:not(:disabled){background:var(--gold-soft);transform:translateY(-1px)}
+.btn-navy{background:var(--navy);color:var(--white)}
+.btn-navy:hover:not(:disabled){background:var(--navy-2)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover:not(:disabled){background:var(--beige-2);border-color:var(--gold-soft)}
+.btn-danger{background:transparent;color:var(--danger);border:1px solid #FCA5A5}
+.btn-danger:hover:not(:disabled){background:#FEE2E2}
+.btn-sm{padding:6px 11px;font-size:12px}
+.btn-lg{padding:12px 22px;font-size:14px}
+.btn-icon{padding:8px 10px}
+.btn-block{width:100%;justify-content:center}
+
+/* ============================================================ Cards ============================================================ */
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow .2s;
+}
+.card:hover{box-shadow:var(--shadow)}
+.card-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;gap:12px;
+}
+.card-title{font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-0.2px}
+.card-subtitle{font-size:12px;color:var(--text-muted);margin-top:2px}
+
+/* ============================================================ Hero / Project Header (gold/dark patterned) ============================================================ */
+.hero{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+  border-radius:var(--radius);
+  padding:28px 30px;
+  color:var(--white);
+  position:relative;overflow:hidden;
+  margin-bottom:24px;
+}
+.hero::before{
+  content:'';position:absolute;left:-40px;top:-40px;
+  width:240px;height:240px;
+  background:radial-gradient(circle,rgba(201,165,94,0.18) 0%,transparent 70%);
+}
+.hero::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;width:280px;opacity:.6;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='%23C9A55E' opacity='0.10'><rect x='10' y='40' width='15' height='120'/><rect x='35' y='60' width='15' height='100'/><rect x='60' y='30' width='15' height='130'/><rect x='85' y='70' width='15' height='90'/><rect x='110' y='50' width='15' height='110'/><rect x='135' y='80' width='15' height='80'/><rect x='160' y='40' width='15' height='120'/></g></svg>");
+  background-size:contain;background-repeat:no-repeat;background-position:right;
+}
+.hero-inner{position:relative;z-index:2}
+.hero-eyebrow{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:3px;margin-bottom:6px}
+.hero-title{font-size:30px;font-weight:800;line-height:1.2;letter-spacing:-0.5px}
+.hero-sub{font-size:14px;color:rgba(255,255,255,0.7);margin-top:8px;max-width:600px}
+.hero-actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* ============================================================ Stats grid ============================================================ */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.stat{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  position:relative;overflow:hidden;
+}
+.stat::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);
+}
+.stat-num{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.stat-label{font-size:11px;color:var(--text-muted);font-weight:600;letter-spacing:1.5px;margin-top:6px;text-transform:uppercase}
+.stat-trend{font-size:11px;font-weight:600;margin-top:4px}
+.stat-trend.up{color:var(--success)}
+.stat-trend.down{color:var(--danger)}
+
+/* ============================================================ Forms ============================================================ */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field-row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.field-row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:700px){.field-row,.field-row-3{grid-template-columns:1fr}}
+.field-full{grid-column:1/-1}
+.label{
+  font-size:12px;font-weight:700;color:var(--navy);
+  display:flex;align-items:center;gap:6px;
+}
+.label::before{
+  content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;
+}
+.label-optional{font-weight:500;color:var(--text-light);font-size:10px;margin-right:auto}
+.hint{font-size:10.5px;color:var(--text-light);font-weight:500;margin-right:11px;margin-top:-2px}
+.input,.textarea,.select{
+  font-family:inherit;font-size:14px;
+  padding:10px 13px;
+  border:1.5px solid var(--border);
+  border-radius:9px;
+  background:var(--offwhite);
+  color:var(--text);
+  transition:all .15s ease;
+  width:100%;outline:none;resize:vertical;
+}
+.input:hover,.textarea:hover,.select:hover{border-color:var(--gold-soft);background:var(--white)}
+.input:focus,.textarea:focus,.select:focus{border-color:var(--gold);background:var(--white);box-shadow:0 0 0 3px rgba(201,165,94,0.12)}
+.textarea{min-height:80px;line-height:1.7}
+.textarea-lg{min-height:130px}
+
+/* AI helper button on top-right of textarea/input */
+.field-with-ai{position:relative}
+.ai-btn{
+  position:absolute;top:0;left:0;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold-soft) 100%);
+  color:var(--navy);
+  border:none;cursor:pointer;
+  font-family:inherit;font-size:11px;font-weight:700;
+  padding:5px 10px;border-radius:6px;
+  display:inline-flex;align-items:center;gap:5px;
+  transition:all .15s;
+}
+.ai-btn:hover{transform:translateY(-1px);box-shadow:0 4px 8px rgba(201,165,94,0.3)}
+
+/* Chips / suggestions */
+.suggestions{
+  background:var(--beige-2);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-top:8px;
+}
+.suggestions-label{
+  font-size:10.5px;color:var(--gold-dark);font-weight:700;
+  margin-bottom:8px;display:flex;align-items:center;gap:6px;letter-spacing:1px;
+}
+.suggestions-label::before{content:'💡';font-size:13px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  background:var(--white);border:1px solid var(--border);color:var(--charcoal);
+  padding:6px 12px;border-radius:18px;
+  font-size:12px;font-weight:500;font-family:inherit;
+  cursor:pointer;transition:all .15s ease;
+}
+.chip:hover{background:var(--navy);color:var(--gold);border-color:var(--navy);transform:translateY(-1px)}
+
+/* ============================================================ Tables / Lists ============================================================ */
+.list-row{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:8px;
+  transition:all .15s;
+  cursor:pointer;
+}
+.list-row:hover{border-color:var(--gold-soft);box-shadow:var(--shadow-sm)}
+.list-row .row-icon{
+  width:38px;height:38px;border-radius:9px;
+  background:var(--beige-2);color:var(--gold-dark);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.list-row .row-main{flex:1;min-width:0}
+.list-row .row-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.list-row .row-sub{font-size:12px;color:var(--text-muted);display:flex;gap:10px;flex-wrap:wrap}
+.list-row .row-actions{display:flex;gap:6px;align-items:center}
+
+/* Status badges */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:12px;
+  font-size:11px;font-weight:700;letter-spacing:.3px;
+}
+.badge-draft{background:#F3F4F6;color:#374151}
+.badge-pending{background:#FEF3C7;color:#92400E}
+.badge-approved{background:#D1FAE5;color:#065F46}
+.badge-production{background:#DBEAFE;color:#1E40AF}
+.badge-published{background:var(--gold);color:var(--navy)}
+.badge-archived{background:#E5E7EB;color:#6B7280}
+.badge-active{background:#D1FAE5;color:#065F46}
+.badge-paused{background:#FEF3C7;color:#92400E}
+
+/* ============================================================ Tabs ============================================================ */
+.tabs{
+  display:flex;gap:2px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:20px;overflow-x:auto;
+}
+.tab{
+  background:transparent;border:none;
+  padding:12px 18px;cursor:pointer;
+  font-family:inherit;font-size:14px;font-weight:600;
+  color:var(--text-muted);
+  border-bottom:2px solid transparent;
+  transition:all .15s;margin-bottom:-1px;
+  white-space:nowrap;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.tab:hover{color:var(--navy)}
+.tab.active{color:var(--navy);border-bottom-color:var(--gold)}
+.tab .tab-count{
+  background:var(--beige);color:var(--gold-dark);
+  font-size:10px;font-weight:800;
+  padding:1px 7px;border-radius:10px;
+}
+
+/* ============================================================ Grid (project cards etc.) ============================================================ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.proj-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;cursor:pointer;
+  transition:all .2s;
+  display:flex;flex-direction:column;
+}
+.proj-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--gold-soft)}
+.proj-cover{
+  height:120px;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+  position:relative;overflow:hidden;
+}
+.proj-cover::after{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='%23C9A55E' opacity='0.15'><rect x='10' y='40' width='15' height='120'/><rect x='35' y='60' width='15' height='100'/><rect x='60' y='30' width='15' height='130'/><rect x='85' y='70' width='15' height='90'/><rect x='110' y='50' width='15' height='110'/><rect x='135' y='80' width='15' height='80'/><rect x='160' y='40' width='15' height='120'/></g></svg>");
+  background-size:50% auto;background-repeat:no-repeat;background-position:left center;
+}
+.proj-body{padding:16px;flex:1;display:flex;flex-direction:column}
+.proj-name{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.proj-dev{font-size:12px;color:var(--text-muted);margin-bottom:10px}
+.proj-meta{display:flex;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid var(--border-soft);font-size:11px;color:var(--text-muted)}
+.proj-meta .m{display:flex;align-items:center;gap:4px}
+
+/* ============================================================ Modal ============================================================ */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,30,60,0.55);
+  display:none;align-items:flex-start;justify-content:center;
+  z-index:200;padding:40px 16px;overflow-y:auto;
+  backdrop-filter:blur(2px);
+}
+.modal-backdrop.show{display:flex}
+.modal{
+  background:var(--white);
+  border-radius:var(--radius);
+  width:100%;max-width:640px;
+  box-shadow:var(--shadow-lg);
+  border:1px solid var(--border);
+  animation:modalIn .2s ease-out;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.modal-lg{max-width:920px}
+.modal-header{
+  padding:20px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-title{font-size:18px;font-weight:800;color:var(--navy)}
+.modal-close{
+  background:transparent;border:none;cursor:pointer;
+  font-size:22px;color:var(--text-muted);
+  width:32px;height:32px;border-radius:6px;
+}
+.modal-close:hover{background:var(--beige-2);color:var(--navy)}
+.modal-body{padding:22px 24px;max-height:65vh;overflow-y:auto}
+.modal-footer{
+  padding:16px 24px;border-top:1px solid var(--border);
+  display:flex;gap:10px;justify-content:flex-end;background:var(--offwhite);
+  border-radius:0 0 var(--radius) var(--radius);
+}
+
+/* ============================================================ Empty state ============================================================ */
+.empty{
+  text-align:center;padding:50px 20px;
+  color:var(--text-muted);
+}
+.empty-icon{font-size:48px;margin-bottom:12px;opacity:.5}
+.empty-title{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.empty-text{font-size:13px;margin-bottom:18px}
+
+/* ============================================================ Toast ============================================================ */
+.toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:var(--navy);color:var(--white);
+  padding:12px 22px;border-radius:10px;
+  font-size:13px;font-weight:600;
+  box-shadow:var(--shadow-lg);
+  z-index:300;
+  transition:transform .3s ease;
+  border:1px solid var(--gold);
+  max-width:90vw;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ============================================================ Misc ============================================================ */
+.section-divider{height:1px;background:linear-gradient(90deg,var(--gold) 0%,transparent 50%);margin:18px 0 22px}
+.flex{display:flex}.flex-between{display:flex;justify-content:space-between;align-items:center}
+.gap-2{gap:8px}.gap-3{gap:12px}.gap-4{gap:16px}
+.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mt-6{margin-top:24px}
+.mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}.mb-4{margin-bottom:16px}
+.text-muted{color:var(--text-muted)}.text-sm{font-size:12px}.text-xs{font-size:11px}
+.text-gold{color:var(--gold-dark)}.text-navy{color:var(--navy)}
+.font-bold{font-weight:700}.font-extra{font-weight:800}
+
+/* Toolbar (search + filters) */
+.toolbar{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.search{
+  flex:1;min-width:240px;
+  display:flex;align-items:center;
+  background:var(--white);border:1.5px solid var(--border);
+  border-radius:10px;padding:0 12px;
+  transition:border-color .15s;
+}
+.search:focus-within{border-color:var(--gold)}
+.search input{
+  flex:1;border:none;outline:none;background:transparent;
+  font-family:inherit;font-size:14px;padding:9px 0;
+}
+.search-icon{color:var(--text-light);font-size:14px;margin-left:8px}
+
+/* Onboarding banner */
+.onboarding-banner{
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold-soft) 100%);
+  color:var(--navy);
+  border-radius:14px;padding:18px 22px;
+  margin-bottom:20px;
+  display:flex;align-items:center;gap:16px;
+  border:1px solid var(--gold-dark);
+}
+.onboarding-banner .ob-icon{font-size:26px;flex-shrink:0}
+.onboarding-banner .ob-content{flex:1;min-width:0}
+.onboarding-banner .ob-title{font-size:14px;font-weight:800}
+.onboarding-banner .ob-text{font-size:12.5px;margin-top:2px;font-weight:500}
+.onboarding-banner .ob-close{
+  background:rgba(0,30,60,0.1);border:none;cursor:pointer;
+  width:28px;height:28px;border-radius:6px;color:var(--navy);
+  font-size:14px;font-weight:700;
+}
+
+/* Approval inbox */
+.approval-row{
+  background:var(--white);border:1px solid var(--border);
+  border-right:3px solid var(--warning);
+  border-radius:10px;padding:14px 16px;
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:8px;
+}
+
+/* Checkboxes */
+.check-box{
+  width:18px;height:18px;border-radius:4px;
+  border:2px solid var(--border);
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;
+  transition:all .15s;color:transparent;font-weight:800;font-size:11px;
+}
+.check-box.checked{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+
+/* Responsive */
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed;top:0;right:0;width:260px;height:100vh;z-index:100;
+    transform:translateX(100%);transition:transform .25s ease;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .content{padding:16px}
+  .topbar{padding:12px 16px}
+  .menu-toggle{display:inline-flex !important}
+}
+.menu-toggle{display:none}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ====================== SIDEBAR ====================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-mark">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="brand-text">
+        <div class="ar">ذراع العقارية</div>
+        <div class="en">CONTENT SYSTEM</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="sidebar-section-title">العمل اليومي</div>
+      <a class="nav-link" data-route="dashboard"><span class="nav-icon">🏠</span><span>الرئيسية</span></a>
+      <a class="nav-link" data-route="projects"><span class="nav-icon">📁</span><span>المشاريع</span><span class="nav-badge" id="badgeProjects">0</span></a>
+      <a class="nav-link" data-route="ideas"><span class="nav-icon">💡</span><span>مكتبة الأفكار</span><span class="nav-badge" id="badgeIdeas">0</span></a>
+      <a class="nav-link" data-route="calendar"><span class="nav-icon">📅</span><span>التقويم</span></a>
+
+      <div class="sidebar-section-title">المرجعيات</div>
+      <a class="nav-link" data-route="templates"><span class="nav-icon">📋</span><span>القوالب</span></a>
+      <a class="nav-link" data-route="brand"><span class="nav-icon">🎨</span><span>هوية ذراع</span></a>
+
+      <div class="sidebar-section-title">الإعداد</div>
+      <a class="nav-link" data-route="settings"><span class="nav-icon">⚙️</span><span>الإعدادات</span></a>
+      <a class="nav-link" data-route="help"><span class="nav-icon">❓</span><span>دليل الموظف الجديد</span></a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card" onclick="route('settings')">
+        <div class="user-avatar" id="userAvatar">؟</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">اختر مستخدماً</div>
+          <div class="user-role" id="userRole">من الإعدادات</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ====================== MAIN ====================== -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-ghost btn-icon menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div id="crumbs" class="crumbs"></div>
+      </div>
+      <div class="topbar-actions">
+        <div class="save-status">
+          <div class="save-dot"></div>
+          <span id="saveStatus">محفوظ</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importFile').click()" title="استيراد">↑</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+        <button class="btn btn-ghost btn-sm" onclick="exportData()" title="تصدير">↓</button>
+        <button class="btn btn-primary btn-sm" id="quickActionBtn" onclick="quickAction()">+ جديد</button>
+      </div>
+    </header>
+
+    <div class="content" id="content">
+      <!-- pages render here -->
+    </div>
+  </main>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   ذراع العقارية — منطق التطبيق
+   ============================================================ */
+
+/* ====================== Storage adapter ====================== */
+const STORAGE_KEY = 'thiraa-system-v1';
+const storage = {
+  async get(key){
+    if(window.storage && typeof window.storage.get === 'function'){
+      try{ return await window.storage.get(key); }catch(e){}
+    }
+    const v = localStorage.getItem(key);
+    return v !== null ? { value: v } : null;
+  },
+  async set(key, value){
+    if(window.storage && typeof window.storage.set === 'function'){
+      try{ return await window.storage.set(key, value); }catch(e){}
+    }
+    try{ localStorage.setItem(key, value); }catch(e){}
+  },
+  async delete(key){
+    if(window.storage && typeof window.storage.delete === 'function'){
+      try{ return await window.storage.delete(key); }catch(e){}
+    }
+    try{ localStorage.removeItem(key); }catch(e){}
+  }
+};
+
+/* ====================== Default state ====================== */
+const DEFAULT_STATE = {
+  meta: { version: 1, createdAt: new Date().toISOString() },
+
+  settings: {
+    currentUserId: null,
+    onboardingDismissed: false,
+    customLists: {
+      projectTypes: ['فلل', 'شقق', 'دوبلكس', 'أراضي', 'عمائر', 'تجاري'],
+      projectStages: ['ما قبل الإطلاق', 'الإطلاق', 'البيع النشط', 'التسليم', 'مكتمل'],
+      contentAngles: ['سعر مقابل مساحة', 'موقع استراتيجي', 'أول تملك', 'فرصة استثمار', 'تصميم فاخر', 'ندرة + فرصة'],
+      hookTypes: ['مباشر', 'فضولي', 'مشكلة', 'فخامة'],
+      goals: ['عملاء (Leads)', 'زيارات موقع', 'تفاعل / Awareness', 'مشاهدات'],
+      audiences: ['عائلات أول تملك', 'مستثمرين', 'سكن أكبر', 'شباب — استقلالية'],
+      developers: [],
+      regions: ['شمال الرياض', 'شرق الرياض', 'غرب الرياض', 'جنوب الرياض', 'وسط الرياض']
+    }
+  },
+
+  brand: {
+    personality: 'مستشار عقاري واثق، يحترم وقت العميل، يعرف السوق ويتكلم بلغته. شريك تسويق عقاري راقٍ وحديث ومتمكّن.',
+    voiceTraits: ['واضح وواثق', 'احترافي ودود', 'مفيد ومُلِم', 'راقٍ بدون تكلّف'],
+    dos: [
+      'ابدأ بالقيمة (السعر، المساحة، الموقع، الميزة)',
+      'اربط الميزة بحاجة العميل ("لعائلتك" بدل "تصميم رائع")',
+      'استخدم الأرقام بثقة (300م²، 6 أشهر، 1.2 مليون)',
+      'إيموجي بهدف فقط: 📍 موقع، 🏠 وحدة، ✨ ميزة، 👇 CTA',
+      'جملة قصيرة، فقرة قصيرة، إيقاع هادئ',
+      'تكلّم بلغة العميل المستهدف'
+    ],
+    donts: [
+      'لا للهايب: "🔥 نار!!" "ما راح تصدق!"',
+      'لا لعلامات التعجب المتكررة (واحدة تكفي)',
+      'لا للعموميات: "أفضل مشروع"، "فرصة العمر"',
+      'لا للإيموجي العشوائي',
+      'لا للكلام الإنشائي بدون محتوى',
+      'لا للترجمة الحرفية من الإنجليزية'
+    ],
+    examples: [
+      { bad: '🔥🔥 فرصة العمر!! وحدات راقية بسعر يجنن!!', good: '3 وحدات في الملقا · 300م² · 1.2 مليون · تسليم 6 أشهر' },
+      { bad: 'موقع رائع وتصميم لا يصدق', good: '📍 على طريق الملك فهد · 🏠 4 غرف + خادمة · ✨ سقف 4م' },
+      { bad: 'اتصل الآن قبل فوات الأوان!', good: 'احجز معاينتك — نتواصل معك خلال 24 ساعة 👇' }
+    ]
+  },
+
+  employees: [
+    { id: 'u1', name: 'مدير المحتوى', role: 'مدير', color: '#C9A55E' }
+  ],
+
+  projects: [],
+  ideas: [],
+  scenarios: [],
+  contents: [],
+  templates: [
+    { id:'t1', category:'hook', name:'هوك مباشر — ميزانية', content:'إذا ميزانيتك بين [X — Y] هذا الخيار لك', usage:0 },
+    { id:'t2', category:'hook', name:'هوك فضول — طلب عالي', content:'ليش هذا المشروع عليه طلب عالي؟', usage:0 },
+    { id:'t3', category:'hook', name:'هوك مشكلة — مساحة وسعر', content:'تدور على مساحة كبيرة بسعر معقول؟', usage:0 },
+    { id:'t4', category:'hook', name:'هوك فخامة', content:'مو مجرد سكن… أسلوب حياة مختلف', usage:0 },
+    { id:'t5', category:'cta', name:'CTA — تواصل', content:'تواصل معنا الآن — نرد خلال 24 ساعة 👇', usage:0 },
+    { id:'t6', category:'cta', name:'CTA — معاينة', content:'احجز معاينتك على الطبيعة', usage:0 },
+    { id:'t7', category:'caption-opener', name:'افتتاحية كابشن — فرصة', content:'فرصة لن تتكرر في حي [الحي] 👇', usage:0 },
+    { id:'t8', category:'caption-opener', name:'افتتاحية كابشن — أرقام', content:'[X] وحدات · [Y]م² · بدءاً من [Z] 👇', usage:0 }
+  ],
+  activity: []
+};
+
+/* ====================== State ====================== */
+let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+let currentRoute = 'dashboard';
+let currentParams = {};
+
+/* ====================== Init ====================== */
+async function init(){
+  try{
+    const r = await storage.get(STORAGE_KEY);
+    if(r && r.value){
+      const loaded = JSON.parse(r.value);
+      state = mergeDeep(JSON.parse(JSON.stringify(DEFAULT_STATE)), loaded);
+    }
+  }catch(e){ console.warn('load failed', e); }
+
+  if(!state.settings.currentUserId && state.employees.length){
+    state.settings.currentUserId = state.employees[0].id;
+  }
+
+  renderUserCard();
+  updateBadges();
+  bindNav();
+  router();
+  window.addEventListener('hashchange', router);
+}
+
+function mergeDeep(target, src){
+  if(typeof src !== 'object' || src === null) return src;
+  if(Array.isArray(src)) return src;
+  for(const k in src){
+    if(src[k] && typeof src[k] === 'object' && !Array.isArray(src[k]) && target[k]){
+      target[k] = mergeDeep(target[k], src[k]);
+    } else { target[k] = src[k]; }
+  }
+  return target;
+}
+
+/* ====================== Persistence ====================== */
+let saveTimer;
+function save(){
+  const status = document.getElementById('saveStatus');
+  status.textContent = 'جارٍ الحفظ…';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async ()=>{
+    try{
+      await storage.set(STORAGE_KEY, JSON.stringify(state));
+      status.textContent = 'محفوظ';
+    }catch(e){ status.textContent = 'حفظ محلياً'; }
+  }, 300);
+}
+
+/* ====================== Activity log ====================== */
+function logActivity(action, entityType, entityId, details){
+  state.activity.unshift({
+    id: uid('a'),
+    action, entityType, entityId,
+    userId: state.settings.currentUserId,
+    timestamp: new Date().toISOString(),
+    details: details || {}
+  });
+  state.activity = state.activity.slice(0, 200);
+}
+
+/* ====================== Helpers ====================== */
+function uid(p){ return (p||'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,7); }
+function esc(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDate(d){ if(!d) return '—'; const x=new Date(d); return isNaN(x)?'—':x.toLocaleDateString('ar-SA',{year:'numeric',month:'short',day:'numeric'}); }
+function relTime(d){
+  if(!d) return '';
+  const diff = (Date.now() - new Date(d).getTime())/1000;
+  if(diff < 60) return 'الآن';
+  if(diff < 3600) return Math.floor(diff/60)+' د';
+  if(diff < 86400) return Math.floor(diff/3600)+' س';
+  if(diff < 2592000) return Math.floor(diff/86400)+' ي';
+  return fmtDate(d);
+}
+function $(sel){ return document.querySelector(sel); }
+function $$(sel){ return document.querySelectorAll(sel); }
+function getEmployee(id){ return state.employees.find(e=>e.id===id); }
+function getProject(id){ return state.projects.find(p=>p.id===id); }
+function getIdea(id){ return state.ideas.find(i=>i.id===id); }
+function getScenario(id){ return state.scenarios.find(s=>s.id===id); }
+function getContent(id){ return state.contents.find(c=>c.id===id); }
+function ideasOfProject(pid){ return state.ideas.filter(i=>i.projectId===pid); }
+function scenariosOfProject(pid){ return state.scenarios.filter(s=>s.projectId===pid); }
+function contentsOfProject(pid){ return state.contents.filter(c=>c.projectId===pid); }
+
+/* ====================== Toast ====================== */
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+/* ====================== Sidebar/Nav ====================== */
+function bindNav(){
+  $$('#sidebarNav .nav-link').forEach(a=>{
+    a.addEventListener('click', e=>{
+      e.preventDefault();
+      route(a.dataset.route);
+      $('#sidebar').classList.remove('open');
+    });
+  });
+}
+function toggleSidebar(){ $('#sidebar').classList.toggle('open'); }
+
+function setActiveNav(routeName){
+  $$('#sidebarNav .nav-link').forEach(a=>{
+    a.classList.toggle('active', a.dataset.route === routeName);
+  });
+}
+
+function updateBadges(){
+  $('#badgeProjects').textContent = state.projects.filter(p=>p.status!=='archived').length;
+  $('#badgeIdeas').textContent = state.ideas.filter(i=>i.status==='raw').length;
+}
+
+function renderUserCard(){
+  const u = getEmployee(state.settings.currentUserId);
+  if(u){
+    $('#userAvatar').textContent = u.name.charAt(0);
+    $('#userAvatar').style.background = u.color || 'var(--gold)';
+    $('#userName').textContent = u.name;
+    $('#userRole').textContent = u.role;
+  }
+}
+
+/* ====================== Router ====================== */
+function route(name, params){
+  currentRoute = name;
+  currentParams = params || {};
+  const hash = '#/' + name + (params && params.id ? '/' + params.id : '');
+  if(location.hash !== hash) location.hash = hash;
+  else router();
+}
+
+function router(){
+  const h = location.hash.replace(/^#\/?/, '') || 'dashboard';
+  const parts = h.split('/').filter(Boolean);
+  const name = parts[0] || 'dashboard';
+  const id = parts[1];
+  currentRoute = name;
+  currentParams = id ? { id } : {};
+  setActiveNav(name);
+  renderPage(name, currentParams);
+}
+
+function renderPage(name, params){
+  const c = $('#content');
+  c.scrollTo && window.scrollTo(0,0);
+  const fn = pages[name];
+  if(fn){
+    c.innerHTML = fn(params);
+    if(typeof window['after_'+name] === 'function') window['after_'+name](params);
+  } else {
+    c.innerHTML = renderEmpty('الصفحة غير موجودة','جرّب من القائمة الجانبية');
+  }
+  renderCrumbs(name, params);
+  renderQuickAction(name);
+}
+
+function renderCrumbs(name, params){
+  const map = {
+    dashboard: 'الرئيسية',
+    projects: 'المشاريع',
+    project: 'مشروع',
+    ideas: 'مكتبة الأفكار',
+    calendar: 'التقويم',
+    templates: 'القوالب',
+    brand: 'هوية ذراع',
+    settings: 'الإعدادات',
+    help: 'دليل الموظف الجديد'
+  };
+  let html = '';
+  if(name === 'project' && params.id){
+    const p = getProject(params.id);
+    html = `<a onclick="route('projects')" style="cursor:pointer">المشاريع</a>
+            <span class="sep">›</span>
+            <span class="current">${esc(p ? p.name : 'مشروع غير موجود')}</span>`;
+  } else {
+    html = `<span class="current">${map[name] || name}</span>`;
+  }
+  $('#crumbs').innerHTML = html;
+}
+
+function renderQuickAction(name){
+  const btn = $('#quickActionBtn');
+  const map = {
+    projects: { label: '+ مشروع جديد', fn: openProjectModal },
+    ideas: { label: '+ فكرة جديدة', fn: ()=>openIdeaModal(null) },
+    templates: { label: '+ قالب جديد', fn: openTemplateModal },
+    project: { label: '+ فكرة', fn: ()=>openIdeaModal(currentParams.id) }
+  };
+  const cfg = map[name];
+  if(cfg){
+    btn.style.display = 'inline-flex';
+    btn.textContent = cfg.label;
+    btn.onclick = cfg.fn;
+  } else {
+    btn.style.display = 'none';
+  }
+}
+
+function quickAction(){ /* set per page */ }
+
+function renderEmpty(title, text, actionLabel, actionFn){
+  return `<div class="empty">
+    <div class="empty-icon">📭</div>
+    <div class="empty-title">${esc(title)}</div>
+    <div class="empty-text">${esc(text)}</div>
+    ${actionLabel ? `<button class="btn btn-primary" onclick="${actionFn}">${esc(actionLabel)}</button>`:''}
+  </div>`;
+}
+
+/* ============================================================
+   PAGES
+   ============================================================ */
+const pages = {};
+
+/* -------------------- Dashboard -------------------- */
+pages.dashboard = function(){
+  const u = getEmployee(state.settings.currentUserId);
+  const greeting = u ? `أهلاً ${esc(u.name.split(' ')[0])}` : 'أهلاً بك';
+  const activeProjects = state.projects.filter(p=>p.status==='active').length;
+  const rawIdeas = state.ideas.filter(i=>i.status==='raw').length;
+  const pendingApproval = state.scenarios.filter(s=>s.status==='pending-approval').length;
+  const thisWeekContent = state.contents.filter(c=>{
+    const d = c.scheduleDate || (c.schedules && (c.schedules.tiktok || c.schedules.reels || c.schedules.snap));
+    if(!d) return false;
+    const t = new Date(d).getTime();
+    const now = Date.now();
+    return t >= now - 7*86400000 && t <= now + 7*86400000;
+  }).length;
+
+  const onboarding = !state.settings.onboardingDismissed ? `
+    <div class="onboarding-banner">
+      <div class="ob-icon">👋</div>
+      <div class="ob-content">
+        <div class="ob-title">جديد في النظام؟</div>
+        <div class="ob-text">جولة سريعة (3 دقائق) تشرح لك كيف تنشئ مشروع وفكرة وسيناريو خطوة-بخطوة</div>
+      </div>
+      <button class="btn btn-navy btn-sm" onclick="route('help')">ابدأ الجولة</button>
+      <button class="ob-close" onclick="dismissOnboarding()">✕</button>
+    </div>` : '';
+
+  const recent = state.activity.slice(0, 8).map(a=>{
+    const u = getEmployee(a.userId);
+    return `<div class="list-row" style="cursor:default">
+      <div class="row-icon">${activityIcon(a.action)}</div>
+      <div class="row-main">
+        <div class="row-title">${activityLabel(a)}</div>
+        <div class="row-sub"><span>${u?esc(u.name):'—'}</span> · <span>${relTime(a.timestamp)}</span></div>
+      </div>
+    </div>`;
+  }).join('') || `<div class="empty"><div class="empty-text">ما زال السجل فارغاً</div></div>`;
+
+  const pendingItems = state.scenarios.filter(s=>s.status==='pending-approval').slice(0,5).map(s=>{
+    const i = getIdea(s.ideaId);
+    const p = i ? getProject(i.projectId) : null;
+    return `<div class="approval-row" onclick="openScenarioModal('${s.id}')">
+      <div class="row-icon" style="background:#FEF3C7;color:#92400E">⏳</div>
+      <div class="row-main">
+        <div class="row-title">${esc(s.hook || 'سيناريو بدون هوك')}</div>
+        <div class="row-sub">${p?esc(p.name):'—'} · ${esc(s.contentType||'')}</div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();approveScenario('${s.id}')">اعتماد</button>
+    </div>`;
+  }).join('') || `<div class="empty"><div class="empty-text">لا يوجد محتوى ينتظر الاعتماد ✨</div></div>`;
+
+  return `
+    ${onboarding}
+
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">CONTENT WORKSPACE</div>
+        <h1 class="hero-title">${greeting} 👋</h1>
+        <div class="hero-sub">نظام إدارة المحتوى لذراع العقارية. ابدأ بإنشاء مشروع، أو افتح فكرة من المكتبة، أو راجع المحتوى المنتظر اعتمادك.</div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openProjectModal()">+ مشروع جديد</button>
+          <button class="btn btn-ghost" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.15)" onclick="route('ideas')">💡 مكتبة الأفكار</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-num">${activeProjects}</div><div class="stat-label">مشاريع نشطة</div></div>
+      <div class="stat"><div class="stat-num">${rawIdeas}</div><div class="stat-label">أفكار جديدة</div></div>
+      <div class="stat"><div class="stat-num">${pendingApproval}</div><div class="stat-label">تنتظر اعتمادك</div></div>
+      <div class="stat"><div class="stat-num">${thisWeekContent}</div><div class="stat-label">محتوى الأسبوع</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:18px" class="dash-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">⏳ ينتظر اعتمادك</div>
+            <div class="card-subtitle">سيناريوهات معتمدها لتنطلق للإنتاج</div>
+          </div>
+        </div>
+        ${pendingItems}
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🕐 آخر النشاطات</div>
+            <div class="card-subtitle">حركة الفريق</div>
+          </div>
+        </div>
+        ${recent}
+      </div>
+    </div>
+
+    <style>@media(max-width:900px){.dash-grid{grid-template-columns:1fr !important}}</style>
+  `;
+};
+
+function activityIcon(a){
+  const map = { create:'➕', update:'✏️', approve:'✅', publish:'🚀', archive:'📦', delete:'🗑️' };
+  return map[a] || '•';
+}
+function activityLabel(a){
+  const ent = { project:'مشروع', idea:'فكرة', scenario:'سيناريو', content:'محتوى', template:'قالب' };
+  const act = { create:'أنشأ', update:'حدّث', approve:'اعتمد', publish:'نشر', archive:'أرشف', delete:'حذف' };
+  return `${act[a.action]||a.action} ${ent[a.entityType]||a.entityType}: ${esc(a.details.name||'')}`;
+}
+
+function dismissOnboarding(){
+  state.settings.onboardingDismissed = true;
+  save(); renderPage('dashboard');
+}
+
+/* -------------------- Projects list -------------------- */
+pages.projects = function(){
+  const projs = state.projects.filter(p=>p.status!=='archived');
+  return `
+    <div class="toolbar">
+      <div class="search">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="ابحث عن مشروع..." oninput="filterProjects(this.value)">
+      </div>
+      <select class="select" style="width:auto" onchange="filterProjects(null,this.value)">
+        <option value="">كل الحالات</option>
+        <option value="active">نشط</option>
+        <option value="paused">موقوف مؤقتاً</option>
+        <option value="done">مكتمل</option>
+      </select>
+      <button class="btn btn-primary" onclick="openProjectModal()">+ مشروع جديد</button>
+    </div>
+
+    <div id="projectsGrid" class="grid">
+      ${projs.length ? projs.map(projectCard).join('') : `
+        <div style="grid-column:1/-1">${renderEmpty('لا يوجد مشاريع بعد','ابدأ بإنشاء أول مشروع','+ مشروع جديد','openProjectModal()')}</div>
+      `}
+    </div>
+  `;
+};
+
+function projectCard(p){
+  const ideas = ideasOfProject(p.id).length;
+  const scs = scenariosOfProject(p.id).length;
+  const cts = contentsOfProject(p.id).length;
+  const statusLabel = { active:'نشط', paused:'موقوف', done:'مكتمل' }[p.status] || p.status;
+  const statusClass = { active:'badge-active', paused:'badge-paused', done:'badge-archived' }[p.status] || '';
+  return `<div class="proj-card" onclick="route('project','${p.id}')">
+    <div class="proj-cover"></div>
+    <div class="proj-body">
+      <div class="proj-name">${esc(p.name)}</div>
+      <div class="proj-dev">${esc(p.developer || '—')} · ${esc(p.region || p.location || '')}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        ${p.type ? `<span class="badge badge-archived">${esc(p.type)}</span>`:''}
+        ${p.stage ? `<span class="badge badge-pending">${esc(p.stage)}</span>`:''}
+        <span class="badge ${statusClass}">${statusLabel}</span>
+      </div>
+      <div class="proj-meta">
+        <span class="m">💡 ${ideas}</span>
+        <span class="m">📜 ${scs}</span>
+        <span class="m">🎬 ${cts}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function filterProjects(q, status){
+  const projs = state.projects.filter(p=>p.status!=='archived').filter(p=>{
+    if(q && !((p.name||'').includes(q) || (p.developer||'').includes(q))) return false;
+    if(status && p.status !== status) return false;
+    return true;
+  });
+  $('#projectsGrid').innerHTML = projs.length ? projs.map(projectCard).join('') :
+    `<div style="grid-column:1/-1">${renderEmpty('لا توجد نتائج','جرّب كلمة بحث أخرى')}</div>`;
+}
+
+/* -------------------- Single Project -------------------- */
+pages.project = function(params){
+  const p = getProject(params.id);
+  if(!p) return renderEmpty('المشروع غير موجود','ربما تم حذفه');
+  const tab = (location.hash.split('?')[1] || '').match(/tab=(\w+)/);
+  const activeTab = tab ? tab[1] : 'overview';
+  return `
+    <div class="hero" style="padding:22px 26px">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">PROJECT</div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <h1 class="hero-title">${esc(p.name)}</h1>
+          <span class="badge badge-active" style="font-size:11px">${({active:'نشط',paused:'موقوف',done:'مكتمل'})[p.status]||p.status}</span>
+        </div>
+        <div class="hero-sub">${esc(p.developer || '—')} · ${esc(p.region || '')} · ${esc(p.type || '')}</div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openProjectModal('${p.id}')">✏️ تعديل المشروع</button>
+          <button class="btn btn-ghost" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.15)" onclick="openIdeaModal('${p.id}')">+ فكرة جديدة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      ${tabBtn('overview','نظرة عامة','📊',activeTab,p.id)}
+      ${tabBtn('ideas','الأفكار','💡',activeTab,p.id, ideasOfProject(p.id).length)}
+      ${tabBtn('scenarios','السيناريوهات','📜',activeTab,p.id, scenariosOfProject(p.id).length)}
+      ${tabBtn('content','المحتوى','🎬',activeTab,p.id, contentsOfProject(p.id).length)}
+      ${tabBtn('calendar','التقويم','📅',activeTab,p.id)}
+    </div>
+
+    <div id="projectTabContent">${renderProjectTab(p, activeTab)}</div>
+  `;
+};
+
+function tabBtn(name, label, icon, active, pid, count){
+  return `<button class="tab ${active===name?'active':''}" onclick="switchProjectTab('${pid}','${name}')">
+    <span>${icon}</span><span>${label}</span>
+    ${count!==undefined?`<span class="tab-count">${count}</span>`:''}
+  </button>`;
+}
+
+function switchProjectTab(pid, tab){
+  location.hash = '#/project/'+pid+'?tab='+tab;
+}
+
+function renderProjectTab(p, tab){
+  if(tab === 'overview') return renderProjectOverview(p);
+  if(tab === 'ideas') return renderProjectIdeas(p);
+  if(tab === 'scenarios') return renderProjectScenarios(p);
+  if(tab === 'content') return renderProjectContent(p);
+  if(tab === 'calendar') return renderProjectCalendar(p);
+  return '';
+}
+
+function renderProjectOverview(p){
+  return `
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:18px" class="dash-grid">
+      <div class="card">
+        <div class="card-title">معلومات المشروع</div>
+        <div class="section-divider"></div>
+        <div class="field-row">
+          <div><div class="label">المطوّر</div><div>${esc(p.developer || '—')}</div></div>
+          <div><div class="label">الموقع</div><div>${esc(p.region || p.location || '—')}</div></div>
+          <div><div class="label">النوع</div><div>${esc(p.type || '—')}</div></div>
+          <div><div class="label">المرحلة</div><div>${esc(p.stage || '—')}</div></div>
+          <div><div class="label">تاريخ البدء</div><div>${fmtDate(p.startDate)}</div></div>
+          <div><div class="label">تاريخ الانتهاء المتوقع</div><div>${fmtDate(p.endDate)}</div></div>
+        </div>
+        ${p.notes ? `<div style="margin-top:14px"><div class="label">ملاحظات</div><div style="white-space:pre-wrap;font-size:13px;color:var(--text-muted)">${esc(p.notes)}</div></div>`:''}
+      </div>
+
+      <div class="card">
+        <div class="card-title">المميزات والأرقام</div>
+        <div class="section-divider"></div>
+        ${(p.features && p.features.length) ? p.features.map(f=>`<div style="padding:8px 0;border-bottom:1px solid var(--border-soft);font-size:13px">✓ ${esc(f)}</div>`).join('') : `<div class="text-muted text-sm">لم تُضف بيانات بعد. اضغط "تعديل المشروع" لإضافة المميزات والأسعار.</div>`}
+        ${p.priceRange ? `<div style="margin-top:14px"><div class="label">نطاق السعر</div><div class="font-bold">${esc(p.priceRange)}</div></div>`:''}
+      </div>
+    </div>
+  `;
+}
+
+function renderProjectIdeas(p){
+  const ideas = ideasOfProject(p.id);
+  if(!ideas.length) return renderEmpty('لا أفكار لهذا المشروع بعد','ابدأ بإضافة الفكرة الأولى','+ فكرة جديدة',`openIdeaModal('${p.id}')`);
+  return `
+    <div class="toolbar">
+      <div style="font-size:13px;color:var(--text-muted)">${ideas.length} فكرة</div>
+      <button class="btn btn-primary btn-sm" onclick="openIdeaModal('${p.id}')">+ فكرة</button>
+    </div>
+    ${ideas.map(ideaRow).join('')}
+  `;
+}
+
+function ideaRow(i){
+  const statusLabels = { raw:'خام', developing:'تحت التطوير', scenario:'سيناريو', produced:'منفّذة', archived:'مؤرشفة' };
+  const statusClasses = { raw:'badge-draft', developing:'badge-pending', scenario:'badge-production', produced:'badge-published', archived:'badge-archived' };
+  return `<div class="list-row" onclick="openIdeaModal('${i.projectId||''}','${i.id}')">
+    <div class="row-icon">💡</div>
+    <div class="row-main">
+      <div class="row-title">${esc(i.idea || i.angle || 'فكرة بدون عنوان')}</div>
+      <div class="row-sub">
+        <span>${esc(i.angle || '')}</span>
+        ${i.audience ? `<span>· 👥 ${esc(i.audience)}</span>`:''}
+      </div>
+    </div>
+    <div class="row-actions">
+      <span class="badge ${statusClasses[i.status]||''}">${statusLabels[i.status]||i.status}</span>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openScenarioModalFromIdea('${i.id}')">📜 سيناريو</button>
+    </div>
+  </div>`;
+}
+
+function renderProjectScenarios(p){
+  const scs = scenariosOfProject(p.id);
+  if(!scs.length) return renderEmpty('لا سيناريوهات بعد','أنشئ فكرة أولاً ثم حوّلها لسيناريو');
+  return scs.map(scenarioRow).join('');
+}
+
+function scenarioRow(s){
+  const labels = { draft:'مسودة', 'pending-approval':'تنتظر اعتماد', approved:'معتمد', 'in-production':'في الإنتاج', done:'مكتمل' };
+  const classes = { draft:'badge-draft', 'pending-approval':'badge-pending', approved:'badge-approved', 'in-production':'badge-production', done:'badge-published' };
+  return `<div class="list-row" onclick="openScenarioModal('${s.id}')">
+    <div class="row-icon">📜</div>
+    <div class="row-main">
+      <div class="row-title">${esc(s.hook || 'سيناريو بدون هوك')}</div>
+      <div class="row-sub">${esc(s.contentType||'—')} · ${s.duration?s.duration+'ث':''}</div>
+    </div>
+    <span class="badge ${classes[s.status]||''}">${labels[s.status]||s.status}</span>
+  </div>`;
+}
+
+function renderProjectContent(p){
+  const items = contentsOfProject(p.id);
+  if(!items.length) return renderEmpty('لا محتوى منتج بعد','بعد اعتماد السيناريو، أنشئ قطعة محتوى');
+  return items.map(contentRow).join('');
+}
+
+function contentRow(c){
+  const typeLabel = { video:'فيديو (Reels/TikTok/Snap)', instagram:'منشور إنستقرام', x:'تغريدة X' }[c.type] || c.type;
+  const typeIcon = { video:'🎬', instagram:'📸', x:'✕' }[c.type] || '📄';
+  return `<div class="list-row" onclick="openContentModal('${c.id}')">
+    <div class="row-icon">${typeIcon}</div>
+    <div class="row-main">
+      <div class="row-title">${esc(c.title || c.caption || 'بدون عنوان')}</div>
+      <div class="row-sub"><span>${typeLabel}</span></div>
+    </div>
+    <span class="badge ${c.status==='published'?'badge-published':'badge-draft'}">${c.status==='published'?'منشور':'مسودة'}</span>
+  </div>`;
+}
+
+function renderProjectCalendar(p){
+  return `<div class="card">
+    <div class="card-title">📅 تقويم المشروع</div>
+    <div class="section-divider"></div>
+    <div class="text-muted text-sm">عرض التقويم الشامل لكل قطع المحتوى المجدولة قريباً. (المرحلة 2)</div>
+  </div>`;
+}
+
+/* -------------------- Ideas Library -------------------- */
+pages.ideas = function(){
+  return `
+    <div class="toolbar">
+      <div class="search">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="ابحث في الأفكار..." oninput="filterIdeas(this.value)">
+      </div>
+      <select class="select" style="width:auto" onchange="filterIdeas(null,this.value)">
+        <option value="">كل الحالات</option>
+        <option value="raw">خام</option>
+        <option value="developing">تحت التطوير</option>
+        <option value="scenario">سيناريو</option>
+        <option value="produced">منفّذة</option>
+        <option value="archived">مؤرشفة</option>
+      </select>
+      <button class="btn btn-primary" onclick="openIdeaModal(null)">+ فكرة جديدة</button>
+    </div>
+    <div id="ideasList">${renderIdeasList(state.ideas)}</div>
+  `;
+};
+
+function renderIdeasList(items){
+  if(!items.length) return renderEmpty('مكتبة الأفكار فارغة','أضف فكرة وقت ما تجي عليك — حتى لو بدون مشروع','+ فكرة جديدة','openIdeaModal(null)');
+  return items.map(i=>{
+    const p = getProject(i.projectId);
+    return `<div class="list-row" onclick="openIdeaModal('${i.projectId||''}','${i.id}')">
+      <div class="row-icon">💡</div>
+      <div class="row-main">
+        <div class="row-title">${esc(i.idea || i.angle || 'فكرة بدون عنوان')}</div>
+        <div class="row-sub">
+          ${p?`<span>📁 ${esc(p.name)}</span>`:'<span style="color:var(--text-light)">— مشروع غير محدد —</span>'}
+          ${i.angle?`<span>· ${esc(i.angle)}</span>`:''}
+          <span>· ${relTime(i.createdAt)}</span>
+        </div>
+      </div>
+      <span class="badge ${({raw:'badge-draft',developing:'badge-pending',scenario:'badge-production',produced:'badge-published',archived:'badge-archived'})[i.status]||''}">${({raw:'خام',developing:'تطوير',scenario:'سيناريو',produced:'منفّذ',archived:'مؤرشف'})[i.status]||i.status}</span>
+    </div>`;
+  }).join('');
+}
+
+function filterIdeas(q, status){
+  let items = state.ideas;
+  if(q) items = items.filter(i=>(i.idea||'').includes(q) || (i.angle||'').includes(q) || (i.problem||'').includes(q));
+  if(status) items = items.filter(i=>i.status===status);
+  $('#ideasList').innerHTML = renderIdeasList(items);
+}
+
+/* -------------------- Calendar -------------------- */
+pages.calendar = function(){
+  return `<div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">📅 التقويم التحريري</div>
+        <div class="card-subtitle">عرض شهري + أسبوعي لكل المنصات</div>
+      </div>
+    </div>
+    <div class="empty">
+      <div class="empty-icon">📅</div>
+      <div class="empty-title">قيد التطوير (المرحلة 2)</div>
+      <div class="empty-text">سيظهر هنا تقويم بصري بكل قطع المحتوى المجدولة، بألوان حسب المنصة (Reels/TikTok/Snap/Instagram/X)، مع سحب وإفلات لتغيير التاريخ.</div>
+    </div>
+  </div>`;
+};
+
+/* -------------------- Templates -------------------- */
+pages.templates = function(){
+  const cats = [
+    { id:'hook', label:'الهوكات', icon:'🎯' },
+    { id:'cta', label:'الـ CTA', icon:'👇' },
+    { id:'caption-opener', label:'افتتاحيات الكابشن', icon:'✍️' },
+    { id:'response', label:'ردود مرسلة', icon:'💬' }
+  ];
+  return `
+    <div class="toolbar">
+      <div style="font-size:13px;color:var(--text-muted)">${state.templates.length} قالب · تنمو ذاتياً مع استخدام الفريق</div>
+      <button class="btn btn-primary" onclick="openTemplateModal()">+ قالب جديد</button>
+    </div>
+    ${cats.map(c=>{
+      const items = state.templates.filter(t=>t.category===c.id);
+      if(!items.length) return '';
+      return `
+        <div class="card mt-4">
+          <div class="card-header">
+            <div class="card-title">${c.icon} ${c.label} <span class="text-muted text-sm" style="margin-right:6px">(${items.length})</span></div>
+          </div>
+          ${items.map(t=>`
+            <div class="list-row" onclick="useTemplate('${t.id}')">
+              <div class="row-main">
+                <div class="row-title">${esc(t.name)}</div>
+                <div class="row-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:600px">${esc(t.content)}</div>
+              </div>
+              <div class="row-actions">
+                <span class="text-xs text-muted">استُخدم ${t.usage||0} مرة</span>
+                <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();copyText('${esc(t.content).replace(/'/g,"\\'")}', 'تم نسخ القالب ✓');state.templates.find(x=>x.id==='${t.id}').usage=(state.templates.find(x=>x.id==='${t.id}').usage||0)+1;save()">📋</button>
+                <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openTemplateModal('${t.id}')">✏️</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    }).join('')}
+  `;
+};
+
+function useTemplate(id){
+  const t = state.templates.find(x=>x.id===id);
+  if(!t) return;
+  copyText(t.content, 'تم نسخ القالب ✓');
+  t.usage = (t.usage || 0) + 1;
+  save();
+}
+
+/* -------------------- Brand -------------------- */
+pages.brand = function(){
+  const b = state.brand;
+  return `
+    <div class="hero" style="padding:24px 28px">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">BRAND IDENTITY</div>
+        <h1 class="hero-title">هوية ذراع</h1>
+        <div class="hero-sub">هذا المرجع يُحقن تلقائياً في كل برومبت AI تستخدمه في النظام. التزامك به = اتساق المحتوى عبر كل المنصات.</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:18px" class="dash-grid">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">الشخصية والنبرة</div>
+          <button class="btn btn-ghost btn-sm" onclick="openBrandEditor('personality')">✏️ تعديل</button>
+        </div>
+        <div style="font-size:14px;line-height:1.9">${esc(b.personality)}</div>
+        <div class="section-divider"></div>
+        <div class="label">صفات النبرة</div>
+        <div class="chip-row mt-2">
+          ${b.voiceTraits.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">الألوان الرسمية</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+          ${[
+            ['Navy','#001E3C'],['Gold','#C9A55E'],['Charcoal','#1F2A2C'],
+            ['Soft Blue','#648CAA'],['Beige','#E9E4DB'],['Off White','#F8F8F8']
+          ].map(([n,h])=>`<div style="border:1px solid var(--border);border-radius:10px;overflow:hidden">
+            <div style="background:${h};height:50px"></div>
+            <div style="padding:6px 10px;font-size:11px;display:flex;justify-content:space-between"><span class="font-bold">${n}</span><span class="text-muted">${h}</span></div>
+          </div>`).join('')}
+        </div>
+        <div class="section-divider"></div>
+        <div class="label">الخط</div>
+        <div style="font-family:'Cairo';font-size:18px">Cairo · ذراع العقارية · 1234567890</div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">✅ افعل / ❌ لا تفعل</div>
+        <button class="btn btn-ghost btn-sm" onclick="openBrandEditor('rules')">✏️ تعديل</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div>
+          <div class="label" style="color:var(--success)">✅ افعل</div>
+          <ul style="list-style:none;padding:0;margin-top:8px">
+            ${b.dos.map(d=>`<li style="padding:8px 0;border-bottom:1px solid var(--border-soft);font-size:13px">${esc(d)}</li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <div class="label" style="color:var(--danger);--gold:var(--danger)">❌ لا تفعل</div>
+          <ul style="list-style:none;padding:0;margin-top:8px">
+            ${b.donts.map(d=>`<li style="padding:8px 0;border-bottom:1px solid var(--border-soft);font-size:13px">${esc(d)}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">📝 أمثلة قبل/بعد</div>
+        <button class="btn btn-ghost btn-sm" onclick="openBrandEditor('examples')">✏️ تعديل</button>
+      </div>
+      <div style="display:grid;gap:12px">
+        ${b.examples.map(ex=>`
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div style="background:#FEE2E2;border:1px solid #FCA5A5;border-radius:10px;padding:12px;font-size:13px">
+              <div class="text-xs font-bold" style="color:#991B1B;margin-bottom:4px">❌ تجنّب</div>
+              ${esc(ex.bad)}
+            </div>
+            <div style="background:#D1FAE5;border:1px solid #6EE7B7;border-radius:10px;padding:12px;font-size:13px">
+              <div class="text-xs font-bold" style="color:#065F46;margin-bottom:4px">✅ افعل</div>
+              ${esc(ex.good)}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+};
+
+function openBrandEditor(section){
+  const b = state.brand;
+  let body = '';
+  if(section === 'personality'){
+    body = `
+      <div class="field">
+        <label class="label">الشخصية والنبرة</label>
+        <textarea class="textarea textarea-lg" id="bpPersonality">${esc(b.personality)}</textarea>
+      </div>
+      <div class="field">
+        <label class="label">صفات النبرة (افصل بفاصلة)</label>
+        <input class="input" id="bpTraits" value="${esc(b.voiceTraits.join('، '))}">
+      </div>
+    `;
+  } else if(section === 'rules'){
+    body = `
+      <div class="field">
+        <label class="label">✅ افعل (سطر لكل قاعدة)</label>
+        <textarea class="textarea textarea-lg" id="bpDos">${esc(b.dos.join('\n'))}</textarea>
+      </div>
+      <div class="field">
+        <label class="label">❌ لا تفعل (سطر لكل قاعدة)</label>
+        <textarea class="textarea textarea-lg" id="bpDonts">${esc(b.donts.join('\n'))}</textarea>
+      </div>
+    `;
+  } else if(section === 'examples'){
+    body = `<div class="field"><label class="label">الأمثلة (JSON)</label>
+      <textarea class="textarea textarea-lg" id="bpExamples" style="font-family:monospace;font-size:12px">${esc(JSON.stringify(b.examples,null,2))}</textarea>
+      <div class="hint">صيغة: [{"bad":"...","good":"..."}]</div>
+    </div>`;
+  }
+  showModal('تعديل الهوية', body, [
+    {label:'إلغاء', class:'btn-ghost', fn:closeModal},
+    {label:'حفظ', class:'btn-primary', fn:()=>{
+      if(section === 'personality'){
+        b.personality = $('#bpPersonality').value;
+        b.voiceTraits = $('#bpTraits').value.split(/[،,]/).map(s=>s.trim()).filter(Boolean);
+      } else if(section === 'rules'){
+        b.dos = $('#bpDos').value.split('\n').map(s=>s.trim()).filter(Boolean);
+        b.donts = $('#bpDonts').value.split('\n').map(s=>s.trim()).filter(Boolean);
+      } else if(section === 'examples'){
+        try{ b.examples = JSON.parse($('#bpExamples').value); }catch(e){ toast('JSON غير صالح'); return; }
+      }
+      save(); closeModal(); renderPage('brand'); toast('تم تحديث الهوية');
+    }}
+  ]);
+}
+
+/* -------------------- Settings -------------------- */
+pages.settings = function(){
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">👤 المستخدم الحالي</div>
+      </div>
+      <div class="field">
+        <label class="label">اختر اسمك من القائمة</label>
+        <select class="select" onchange="setCurrentUser(this.value)">
+          ${state.employees.map(e=>`<option value="${e.id}" ${state.settings.currentUserId===e.id?'selected':''}>${esc(e.name)} — ${esc(e.role)}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">🧑‍💼 فريق العمل</div>
+        <button class="btn btn-primary btn-sm" onclick="openEmployeeModal()">+ موظف</button>
+      </div>
+      ${state.employees.map(e=>`
+        <div class="list-row">
+          <div class="row-icon" style="background:${e.color||'var(--gold)'};color:#fff">${esc(e.name.charAt(0))}</div>
+          <div class="row-main">
+            <div class="row-title">${esc(e.name)}</div>
+            <div class="row-sub">${esc(e.role)}</div>
+          </div>
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openEmployeeModal('${e.id}')">✏️</button>
+            ${state.employees.length>1?`<button class="btn btn-danger btn-sm" onclick="deleteEmployee('${e.id}')">🗑️</button>`:''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">📂 القوائم المخصصة</div>
+        <div class="card-subtitle">عدّل الخيارات اللي تظهر في القوائم المنسدلة (ستضاف "أخرى" دائماً تلقائياً)</div>
+      </div>
+      ${Object.entries({
+        projectTypes:'أنواع المشاريع',
+        projectStages:'مراحل المشروع',
+        contentAngles:'زوايا المحتوى',
+        goals:'الأهداف',
+        audiences:'الجمهور المستهدف',
+        regions:'المناطق',
+        developers:'المطوّرون'
+      }).map(([k,label])=>`
+        <div class="field">
+          <label class="label">${label}</label>
+          <textarea class="textarea" data-list="${k}" oninput="updateCustomList(this)">${esc((state.settings.customLists[k]||[]).join('\n'))}</textarea>
+          <div class="hint">سطر لكل خيار</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-header">
+        <div class="card-title">⚠️ المنطقة الخطرة</div>
+      </div>
+      <div class="flex gap-3" style="flex-wrap:wrap">
+        <button class="btn btn-ghost" onclick="exportData()">↓ تصدير كل البيانات (JSON)</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()">↑ استيراد بيانات</button>
+        <button class="btn btn-danger" onclick="resetAll()">🗑️ إعادة تعيين كاملة</button>
+      </div>
+    </div>
+  `;
+};
+
+function setCurrentUser(id){
+  state.settings.currentUserId = id;
+  save(); renderUserCard(); toast('تم تغيير المستخدم');
+}
+
+function updateCustomList(el){
+  const k = el.dataset.list;
+  state.settings.customLists[k] = el.value.split('\n').map(s=>s.trim()).filter(Boolean);
+  save();
+}
+
+function deleteEmployee(id){
+  if(!confirm('حذف هذا الموظف؟')) return;
+  state.employees = state.employees.filter(e=>e.id!==id);
+  if(state.settings.currentUserId===id) state.settings.currentUserId = state.employees[0]?.id || null;
+  save(); renderUserCard(); renderPage('settings');
+}
+
+async function resetAll(){
+  if(!confirm('هل أنت متأكد من حذف كل البيانات؟ لا يمكن التراجع.')) return;
+  state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  await storage.set(STORAGE_KEY, JSON.stringify(state));
+  renderUserCard(); updateBadges(); router(); toast('تم إعادة التعيين');
+}
+
+/* -------------------- Help / Onboarding -------------------- */
+pages.help = function(){
+  return `
+    <div class="hero" style="padding:24px 28px">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">FOR NEW EMPLOYEES</div>
+        <h1 class="hero-title">دليل الموظف الجديد 👋</h1>
+        <div class="hero-sub">3 دقائق تشرح لك كيف تشتغل من أول مشروع حتى نشر المحتوى</div>
+      </div>
+    </div>
+
+    ${[
+      { n:'1', title:'افتح أو أنشئ مشروع', desc:'كل المحتوى ينطلق من مشروع. اذهب لـ "المشاريع" واختر مشروعاً موجوداً، أو أنشئ مشروع جديد بالضغط على "+ مشروع جديد".', tip:'املأ الحقول الأساسية: الاسم، المطوّر، الموقع، النوع، المرحلة. لما تكتب اسم مطوّر جديد، يُحفظ تلقائياً.' },
+      { n:'2', title:'أضف فكرة', desc:'داخل المشروع، تبويب "الأفكار". أضف فكرة بصياغة بسيطة: ما الزاوية؟ ما المشكلة لدى العميل؟ كيف هذا المشروع حلّها؟', tip:'لا تتحرّج. الأفكار الخام تنضج لاحقاً. حتى الأفكار العابرة سجّلها — مكتبة الأفكار تربطك بكل أفكار سابقة.' },
+      { n:'3', title:'حوّلها لسيناريو', desc:'اضغط زر "📜 سيناريو" بجانب الفكرة. يفتح محرّر السيناريو فيه: الهوك، المقدمة، عرض القيمة، التعزيز، الـ CTA، الاستعجال.', tip:'في كل حقل زر "✨ ساعدني" — يبني برومبت احترافي وينسخه. الصقه في Claude/ChatGPT المجاني، خذ الجواب، الصقه هنا.' },
+      { n:'4', title:'أرسل للاعتماد', desc:'لما تخلّص السيناريو، حالته تتحوّل من "مسودة" إلى "تنتظر اعتماد". المدير يلاقيها في صفحة الرئيسية ويعتمدها بضغطة.', tip:'الاعتماد يحتاج بس ضغطة واحدة من المدير — لا تخاف من الإرسال.' },
+      { n:'5', title:'أنشئ قطعة المحتوى', desc:'بعد الاعتماد، أنشئ المحتوى الفعلي: فيديو (Reels+TikTok+Snap)، أو منشور إنستقرام (صور+كابشن)، أو تغريدة X.', tip:'اربط رابط Drive للفيديو/الصور. اكتب الكابشن. حدد تاريخ النشر لكل منصة.' },
+      { n:'6', title:'بعد النشر — التحليل', desc:'بعد ما ينشر المحتوى، عبّي بيانات الأداء يدوياً (مشاهدات، تفاعل، استفسارات). هذا يساعدك تحسّن المحتوى القادم.', tip:'كل أسبوع راجع التقرير في الرئيسية لتفهم وش اشتغل ووش لا.' }
+    ].map(s=>`
+      <div class="card mt-4" style="display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start">
+        <div style="width:50px;height:50px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex-shrink:0">${s.n}</div>
+        <div>
+          <div class="card-title">${esc(s.title)}</div>
+          <div style="font-size:14px;line-height:1.8;margin-top:6px">${esc(s.desc)}</div>
+          <div style="margin-top:10px;background:var(--beige-2);padding:10px 14px;border-radius:8px;font-size:12.5px;color:var(--gold-dark)">💡 <strong>تلميح:</strong> ${esc(s.tip)}</div>
+        </div>
+      </div>
+    `).join('')}
+
+    <div class="card mt-4">
+      <div class="card-title">📚 مرجع سريع</div>
+      <div class="section-divider"></div>
+      <div class="field-row">
+        <div><div class="label">⌨ اختصارات</div>
+          <div class="text-sm text-muted">- Cmd/Ctrl+K (قريباً) بحث سريع<br>- Esc لإغلاق أي نافذة</div>
+        </div>
+        <div><div class="label">💾 الحفظ</div>
+          <div class="text-sm text-muted">تلقائي بعد كل تعديل. يظهر "محفوظ" أعلى الصفحة.</div>
+        </div>
+        <div><div class="label">🔁 المشاركة</div>
+          <div class="text-sm text-muted">اضغط ↓ تصدير → أرسل ملف JSON لزميلك → يضغط ↑ استيراد.</div>
+        </div>
+        <div><div class="label">✨ AI مجاني</div>
+          <div class="text-sm text-muted">زر "ساعدني" ينسخ برومبت، الصقه في claude.ai أو chatgpt.com مجاناً.</div>
+        </div>
+      </div>
+    </div>
+  `;
+};
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+function showModal(title, body, actions, opts){
+  opts = opts || {};
+  const modal = $('#modal');
+  modal.className = 'modal' + (opts.size==='lg'?' modal-lg':'');
+  modal.innerHTML = `
+    <div class="modal-header">
+      <div class="modal-title">${esc(title)}</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">${body}</div>
+    <div class="modal-footer">
+      ${actions.map((a,i)=>`<button class="btn ${a.class||'btn-ghost'}" data-action="${i}">${esc(a.label)}</button>`).join('')}
+    </div>
+  `;
+  $('#modalBackdrop').classList.add('show');
+  modal.querySelectorAll('[data-action]').forEach((b,i)=>{
+    b.onclick = ()=> actions[i].fn && actions[i].fn();
+  });
+}
+function closeModal(){ $('#modalBackdrop').classList.remove('show'); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+/* -------------------- Project Modal -------------------- */
+function openProjectModal(id){
+  const p = id ? getProject(id) : { id:uid('p'), name:'', developer:'', region:'', type:'', stage:'', status:'active', startDate:'', endDate:'', notes:'', features:[], priceRange:'' };
+  const cl = state.settings.customLists;
+  const body = `
+    <div class="field"><label class="label">اسم المشروع</label>
+      <input class="input" id="pf-name" value="${esc(p.name)}" placeholder="مثال: مشروع الملقا للفلل">
+    </div>
+    <div class="field-row">
+      <div class="field"><label class="label">المطوّر</label>
+        ${listInputWithOther('pf-developer', p.developer, cl.developers, 'اسم المطوّر')}
+      </div>
+      <div class="field"><label class="label">المنطقة</label>
+        ${listInputWithOther('pf-region', p.region, cl.regions, 'مثال: شمال الرياض')}
+      </div>
+      <div class="field"><label class="label">النوع</label>
+        ${listInputWithOther('pf-type', p.type, cl.projectTypes, 'مثال: فلل')}
+      </div>
+      <div class="field"><label class="label">المرحلة</label>
+        ${listInputWithOther('pf-stage', p.stage, cl.projectStages, 'مثال: البيع النشط')}
+      </div>
+      <div class="field"><label class="label">تاريخ البدء</label>
+        <input type="date" class="input" id="pf-startDate" value="${esc(p.startDate)}">
+      </div>
+      <div class="field"><label class="label">تاريخ الانتهاء المتوقع</label>
+        <input type="date" class="input" id="pf-endDate" value="${esc(p.endDate)}">
+      </div>
+    </div>
+    <div class="field"><label class="label">نطاق السعر</label>
+      <input class="input" id="pf-priceRange" value="${esc(p.priceRange||'')}" placeholder="مثال: 1.2 — 1.8 مليون">
+    </div>
+    <div class="field"><label class="label">المميزات الرئيسية <span class="label-optional">سطر لكل ميزة</span></label>
+      <textarea class="textarea" id="pf-features" placeholder="مساحة 300م²&#10;تشطيب فاخر&#10;قرب طريق الملك فهد">${esc((p.features||[]).join('\n'))}</textarea>
+    </div>
+    <div class="field"><label class="label">ملاحظات <span class="label-optional">اختياري</span></label>
+      <textarea class="textarea" id="pf-notes" placeholder="تفاصيل إضافية، خطة الحملة، ملاحظات تشغيلية...">${esc(p.notes||'')}</textarea>
+    </div>
+    <div class="field"><label class="label">الحالة</label>
+      <select class="select" id="pf-status">
+        <option value="active" ${p.status==='active'?'selected':''}>نشط</option>
+        <option value="paused" ${p.status==='paused'?'selected':''}>موقوف مؤقتاً</option>
+        <option value="done" ${p.status==='done'?'selected':''}>مكتمل</option>
+      </select>
+    </div>
+  `;
+  showModal(id?'تعديل المشروع':'مشروع جديد', body, [
+    {label:'إلغاء', class:'btn-ghost', fn:closeModal},
+    ...(id?[{label:'حذف', class:'btn-danger', fn:()=>{
+      if(!confirm('حذف المشروع وكل أفكاره وسيناريوهاته؟')) return;
+      state.projects = state.projects.filter(x=>x.id!==id);
+      state.ideas = state.ideas.filter(x=>x.projectId!==id);
+      state.scenarios = state.scenarios.filter(x=>x.projectId!==id);
+      state.contents = state.contents.filter(x=>x.projectId!==id);
+      logActivity('delete','project',id,{name:p.name});
+      save(); closeModal(); route('projects'); toast('تم حذف المشروع');
+    }}]:[]),
+    {label: id?'حفظ التغييرات':'إنشاء المشروع', class:'btn-primary', fn:()=>{
+      const data = {
+        id: p.id,
+        name: $('#pf-name').value.trim(),
+        developer: getOtherInput('pf-developer'),
+        region: getOtherInput('pf-region'),
+        type: getOtherInput('pf-type'),
+        stage: getOtherInput('pf-stage'),
+        startDate: $('#pf-startDate').value,
+        endDate: $('#pf-endDate').value,
+        priceRange: $('#pf-priceRange').value,
+        features: $('#pf-features').value.split('\n').map(s=>s.trim()).filter(Boolean),
+        notes: $('#pf-notes').value,
+        status: $('#pf-status').value,
+        createdAt: p.createdAt || new Date().toISOString(),
+        createdBy: p.createdBy || state.settings.currentUserId
+      };
+      if(!data.name){ toast('اسم المشروع مطلوب'); return; }
+      // auto-add custom list values
+      ['developer','region','type','stage'].forEach(k=>{
+        const map = {developer:'developers',region:'regions',type:'projectTypes',stage:'projectStages'};
+        if(data[k] && !state.settings.customLists[map[k]].includes(data[k])){
+          state.settings.customLists[map[k]].push(data[k]);
+        }
+      });
+      if(id){
+        const idx = state.projects.findIndex(x=>x.id===id);
+        state.projects[idx] = {...state.projects[idx], ...data};
+        logActivity('update','project',id,{name:data.name});
+      } else {
+        state.projects.unshift(data);
+        logActivity('create','project',data.id,{name:data.name});
+      }
+      save(); updateBadges(); closeModal();
+      route(id?'project':'projects', id?{id}:undefined);
+      toast(id?'تم تحديث المشروع':'تم إنشاء المشروع ✓');
+    }}
+  ]);
+}
+
+/* List input with "أخرى" - shows datalist for autocomplete + free text */
+function listInputWithOther(id, val, list, ph){
+  const dlid = id+'-list';
+  return `<input class="input" id="${id}" value="${esc(val||'')}" placeholder="${esc(ph||'')}" list="${dlid}">
+  <datalist id="${dlid}">
+    ${(list||[]).map(o=>`<option value="${esc(o)}">`).join('')}
+  </datalist>`;
+}
+function getOtherInput(id){ return $('#'+id).value.trim(); }
+
+/* -------------------- Idea Modal -------------------- */
+function openIdeaModal(projectId, ideaId){
+  const i = ideaId ? getIdea(ideaId) : { id:uid('i'), projectId:projectId||null, angle:'', idea:'', problem:'', solution:'', audience:'', status:'raw' };
+  const cl = state.settings.customLists;
+  const body = `
+    <div class="field"><label class="label">المشروع <span class="label-optional">اختياري — تقدر تربطه لاحقاً</span></label>
+      <select class="select" id="if-projectId">
+        <option value="">— بدون مشروع (يحفظ في المكتبة) —</option>
+        ${state.projects.map(p=>`<option value="${p.id}" ${i.projectId===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="field"><label class="label">الفكرة الرئيسية في جملة</label>
+      <input class="input" id="if-idea" value="${esc(i.idea)}" placeholder="مثال: مساحات كبيرة بأسعار مدروسة في موقع استراتيجي">
+    </div>
+    <div class="field"><label class="label">الزاوية</label>
+      ${listInputWithOther('if-angle', i.angle, cl.contentAngles, 'مثال: سعر مقابل مساحة')}
+    </div>
+    <div class="field"><label class="label">الجمهور المستهدف</label>
+      ${listInputWithOther('if-audience', i.audience, cl.audiences, 'مثال: عائلات أول تملك في شمال الرياض')}
+    </div>
+    <div class="field-row">
+      <div class="field"><label class="label">المشكلة لدى العميل</label>
+        <textarea class="textarea" id="if-problem" placeholder="ما الذي يبحث عنه أو يعاني منه؟">${esc(i.problem)}</textarea>
+      </div>
+      <div class="field"><label class="label">لماذا هذا المشروع مناسب له؟</label>
+        <textarea class="textarea" id="if-solution" placeholder="كيف يحل هذه المشكلة بشكل ملموس؟">${esc(i.solution)}</textarea>
+      </div>
+    </div>
+    <div class="field"><label class="label">الحالة</label>
+      <select class="select" id="if-status">
+        <option value="raw" ${i.status==='raw'?'selected':''}>خام</option>
+        <option value="developing" ${i.status==='developing'?'selected':''}>تحت التطوير</option>
+        <option value="scenario" ${i.status==='scenario'?'selected':''}>تحوّل لسيناريو</option>
+        <option value="produced" ${i.status==='produced'?'selected':''}>منفّذة</option>
+        <option value="archived" ${i.status==='archived'?'selected':''}>مؤرشفة</option>
+      </select>
+    </div>
+  `;
+  showModal(ideaId?'تعديل الفكرة':'فكرة جديدة', body, [
+    {label:'إلغاء', class:'btn-ghost', fn:closeModal},
+    ...(ideaId?[{label:'حذف', class:'btn-danger', fn:()=>{
+      if(!confirm('حذف الفكرة؟')) return;
+      state.ideas = state.ideas.filter(x=>x.id!==ideaId);
+      logActivity('delete','idea',ideaId,{name:i.idea});
+      save(); updateBadges(); closeModal(); router();
+    }}]:[]),
+    {label:'✨ مولّد برومبت', class:'btn-navy', fn:()=>{
+      saveIdeaFromForm(i, ideaId);
+      generateIdeaPrompt(i.id);
+    }},
+    {label:ideaId?'حفظ':'إنشاء', class:'btn-primary', fn:()=>{
+      saveIdeaFromForm(i, ideaId);
+      closeModal(); router(); toast(ideaId?'تم الحفظ':'تمت إضافة الفكرة ✓');
+    }}
+  ]);
+}
+
+function saveIdeaFromForm(i, ideaId){
+  const data = {
+    id: i.id,
+    projectId: $('#if-projectId').value || null,
+    idea: $('#if-idea').value.trim(),
+    angle: getOtherInput('if-angle'),
+    audience: getOtherInput('if-audience'),
+    problem: $('#if-problem').value,
+    solution: $('#if-solution').value,
+    status: $('#if-status').value,
+    createdAt: i.createdAt || new Date().toISOString(),
+    createdBy: i.createdBy || state.settings.currentUserId
+  };
+  if(!data.idea && !data.angle){ toast('اكتب الفكرة أو الزاوية على الأقل'); return false; }
+  if(data.angle && !state.settings.customLists.contentAngles.includes(data.angle)) state.settings.customLists.contentAngles.push(data.angle);
+  if(data.audience && !state.settings.customLists.audiences.includes(data.audience)) state.settings.customLists.audiences.push(data.audience);
+  if(ideaId){
+    const idx = state.ideas.findIndex(x=>x.id===ideaId);
+    state.ideas[idx] = {...state.ideas[idx], ...data};
+    logActivity('update','idea',ideaId,{name:data.idea});
+  } else {
+    state.ideas.unshift(data);
+    logActivity('create','idea',data.id,{name:data.idea});
+  }
+  save(); updateBadges();
+  return true;
+}
+
+/* -------------------- Scenario Modal (with AI prompt buttons) -------------------- */
+function openScenarioModalFromIdea(ideaId){
+  const i = getIdea(ideaId);
+  if(!i) return;
+  const newScenario = {
+    id: uid('s'),
+    ideaId: ideaId,
+    projectId: i.projectId,
+    contentType: 'video',
+    hook:'', intro:'', value:'', boost:'', cta:'', urgency:'',
+    duration: 30,
+    status: 'draft'
+  };
+  state.scenarios.unshift(newScenario);
+  i.status = 'scenario';
+  save();
+  openScenarioModal(newScenario.id);
+}
+
+function openScenarioModal(id){
+  const s = getScenario(id);
+  if(!s) return;
+  const body = `
+    <div class="field-row">
+      <div class="field"><label class="label">نوع المحتوى</label>
+        <select class="select" id="sf-type">
+          <option value="video" ${s.contentType==='video'?'selected':''}>فيديو (Reels/TikTok/Snap)</option>
+          <option value="instagram" ${s.contentType==='instagram'?'selected':''}>منشور إنستقرام</option>
+          <option value="x" ${s.contentType==='x'?'selected':''}>تغريدة X</option>
+        </select>
+      </div>
+      <div class="field"><label class="label">المدة (ثانية)</label>
+        <input type="number" class="input" id="sf-duration" value="${s.duration||30}">
+      </div>
+    </div>
+
+    ${aiField('sf-hook','الهوك (أول 3 ثوانٍ)','جملة قصيرة جذابة تربط العميل', s.hook, 'hook', s.id)}
+    ${aiField('sf-intro','المقدمة (0–5ث)','الهوك + ربطه بالفئة المستهدفة', s.intro, 'intro', s.id)}
+    ${aiField('sf-value','عرض القيمة (5–20ث)','الموقع + المساحة + أبرز ميزة', s.value, 'value', s.id, true)}
+    ${aiField('sf-boost','التعزيز (20–40ث)','ميزات تنافسية تبني الثقة', s.boost, 'boost', s.id)}
+    ${aiField('sf-cta','الـ CTA','دعوة واضحة وقاطعة', s.cta, 'cta', s.id)}
+    ${aiField('sf-urgency','الاستعجال','سبب التحرك الآن', s.urgency, 'urgency', s.id)}
+
+    <div class="field"><label class="label">الحالة</label>
+      <select class="select" id="sf-status">
+        <option value="draft" ${s.status==='draft'?'selected':''}>مسودة</option>
+        <option value="pending-approval" ${s.status==='pending-approval'?'selected':''}>تنتظر اعتماد</option>
+        <option value="approved" ${s.status==='approved'?'selected':''}>معتمد</option>
+        <option value="in-production" ${s.status==='in-production'?'selected':''}>في الإنتاج</option>
+        <option value="done" ${s.status==='done'?'selected':''}>مكتمل</option>
+      </select>
+    </div>
+  `;
+  showModal('السيناريو', body, [
+    {label:'إلغاء', class:'btn-ghost', fn:closeModal},
+    {label:'حذف', class:'btn-danger', fn:()=>{
+      if(!confirm('حذف السيناريو؟')) return;
+      state.scenarios = state.scenarios.filter(x=>x.id!==id);
+      save(); closeModal(); router();
+    }},
+    {label:'📋 نسخ السيناريو', class:'btn-ghost', fn:()=>{
+      const txt = ['🎯 الهوك:', $('#sf-hook').value, '',
+        '▸ المقدمة:', $('#sf-intro').value, '',
+        '▸ القيمة:', $('#sf-value').value, '',
+        '▸ التعزيز:', $('#sf-boost').value, '',
+        '▸ الـ CTA:', $('#sf-cta').value, '',
+        '▸ الاستعجال:', $('#sf-urgency').value].join('\n');
+      copyText(txt, 'تم نسخ السيناريو ✓');
+    }},
+    {label:'حفظ', class:'btn-primary', fn:()=>{
+      saveScenarioFromForm(id);
+      closeModal(); router(); toast('تم حفظ السيناريو');
+    }}
+  ], {size:'lg'});
+}
+
+function saveScenarioFromForm(id){
+  const s = getScenario(id);
+  Object.assign(s, {
+    contentType: $('#sf-type').value,
+    duration: parseInt($('#sf-duration').value)||30,
+    hook: $('#sf-hook').value,
+    intro: $('#sf-intro').value,
+    value: $('#sf-value').value,
+    boost: $('#sf-boost').value,
+    cta: $('#sf-cta').value,
+    urgency: $('#sf-urgency').value,
+    status: $('#sf-status').value
+  });
+  logActivity('update','scenario',id,{name:s.hook||'سيناريو'});
+  save();
+}
+
+function aiField(id, label, hint, value, kind, scenarioId, large){
+  return `<div class="field field-with-ai">
+    <label class="label">${esc(label)}</label>
+    <span class="hint">${esc(hint)}</span>
+    <button class="ai-btn" type="button" onclick="generateFieldPrompt('${kind}','${scenarioId}','${id}')">✨ ساعدني</button>
+    <textarea class="textarea ${large?'textarea-lg':''}" id="${id}" style="padding-top:36px">${esc(value||'')}</textarea>
+  </div>`;
+}
+
+function approveScenario(id){
+  const s = getScenario(id);
+  if(!s) return;
+  s.status = 'approved';
+  s.approvedBy = state.settings.currentUserId;
+  s.approvedAt = new Date().toISOString();
+  logActivity('approve','scenario',id,{name:s.hook||'سيناريو'});
+  save(); router(); toast('تم اعتماد السيناريو ✓');
+}
+
+/* -------------------- Content Modal (placeholder) -------------------- */
+function openContentModal(id){
+  const c = id ? getContent(id) : null;
+  showModal('قطعة المحتوى', `<div class="empty"><div class="empty-icon">🎬</div><div class="empty-title">قيد التطوير (المرحلة 2)</div><div class="empty-text">شاشة تفصيلية لكل من: فيديو (Reels+TikTok+Snap بكابشن لكل منصة)، منشور إنستقرام (صور+كابشن)، تغريدة X (نص+صور).</div></div>`, [
+    {label:'إغلاق', class:'btn-ghost', fn:closeModal}
+  ]);
+}
+
+/* -------------------- Template Modal -------------------- */
+function openTemplateModal(id){
+  const t = id ? state.templates.find(x=>x.id===id) : { id:uid('t'), category:'hook', name:'', content:'', usage:0 };
+  const body = `
+    <div class="field-row">
+      <div class="field"><label class="label">الفئة</label>
+        <select class="select" id="tf-category">
+          <option value="hook" ${t.category==='hook'?'selected':''}>هوك</option>
+          <option value="cta" ${t.category==='cta'?'selected':''}>CTA</option>
+          <option value="caption-opener" ${t.category==='caption-opener'?'selected':''}>افتتاحية كابشن</option>
+          <option value="response" ${t.category==='response'?'selected':''}>رد مرسل</option>
+        </select>
+      </div>
+      <div class="field"><label class="label">الاسم</label>
+        <input class="input" id="tf-name" value="${esc(t.name)}" placeholder="وصف مختصر للقالب">
+      </div>
+    </div>
+    <div class="field"><label class="label">المحتوى</label>
+      <textarea class="textarea textarea-lg" id="tf-content">${esc(t.content)}</textarea>
+      <div class="hint">استخدم [بين قوسين] للمتغيرات: مثل [اسم المشروع] [السعر] [المنطقة]</div>
+    </div>
+  `;
+  showModal(id?'تعديل قالب':'قالب جديد', body, [
+    {label:'إلغاء', class:'btn-ghost', fn:closeModal},
+    ...(id?[{label:'حذف', class:'btn-danger', fn:()=>{
+      if(!confirm('حذف القالب؟')) return;
+      state.templates = state.templates.filter(x=>x.id!==id);
+      save(); closeModal(); renderPage('templates');
+    }}]:[]),
+    {label:'حفظ', class:'btn-primary', fn:()=>{
+      const data = {
+        id: t.id,
+        category: $('#tf-category').value,
+        name: $('#tf-name').value.trim() || 'بدون اسم',
+        content: $('#tf-content').value.trim(),
+        usage: t.usage || 0
+      };
+      if(!data.content){ toast('اكتب محتوى القالب'); return; }
+      if(id){
+        const idx = state.templates.findIndex(x=>x.id===id);
+        state.templates[idx] = data;
+      } else {
+        state.templates.unshift(data);
+      }
+      save(); closeModal(); renderPage('templates'); toast('تم الحفظ');
+    }}
+  ]);
+}
+
+/* -------------------- Employee Modal -------------------- */
+function openEmployeeModal(id){
+  const e = id ? state.employees.find(x=>x.id===id) : { id:uid('u'), name:'', role:'', color:'#C9A55E' };
+  const body = `
+    <div class="field"><label class="label">الاسم</label>
+      <input class="input" id="ef-name" value="${esc(e.name)}">
+    </div>
+    <div class="field"><label class="label">الدور</label>
+      <input class="input" id="ef-role" value="${esc(e.role)}" placeholder="مثال: كاتب محتوى / مونتير / مصور / مدير">
+      <div class="hint">يقدر يلبس أكثر من قبعة — اكتبها مفصولة بـ /</div>
+    </div>
+    <div class="field"><label class="label">اللون التعريفي</label>
+      <input type="color" class="input" id="ef-color" value="${e.color||'#C9A55E'}" style="height:48px">
+    </div>
+  `;
+  showModal(id?'تعديل موظف':'موظف جديد', body, [
+    {label:'إلغاء', class:'btn-ghost', fn:closeModal},
+    {label:'حفظ', class:'btn-primary', fn:()=>{
+      const data = {
+        id: e.id,
+        name: $('#ef-name').value.trim(),
+        role: $('#ef-role').value.trim() || 'موظف',
+        color: $('#ef-color').value
+      };
+      if(!data.name){ toast('الاسم مطلوب'); return; }
+      if(id){
+        const idx = state.employees.findIndex(x=>x.id===id);
+        state.employees[idx] = data;
+      } else {
+        state.employees.push(data);
+      }
+      save(); renderUserCard(); closeModal(); renderPage('settings'); toast('تم الحفظ');
+    }}
+  ]);
+}
+
+/* ============================================================
+   AI PROMPT GENERATORS
+   ============================================================ */
+function buildBrandContext(){
+  const b = state.brand;
+  return `# هوية ذراع العقارية
+الشخصية: ${b.personality}
+صفات النبرة: ${b.voiceTraits.join('، ')}
+
+✅ افعل:
+${b.dos.map(d=>'- '+d).join('\n')}
+
+❌ تجنّب:
+${b.donts.map(d=>'- '+d).join('\n')}
+
+أمثلة قبل/بعد:
+${b.examples.map(ex=>`❌ ${ex.bad}\n✅ ${ex.good}`).join('\n')}`;
+}
+
+function buildProjectContext(p){
+  if(!p) return '';
+  return `# المشروع
+الاسم: ${p.name}
+المطوّر: ${p.developer || '—'}
+الموقع: ${p.region || p.location || '—'}
+النوع: ${p.type || '—'}
+المرحلة: ${p.stage || '—'}
+نطاق السعر: ${p.priceRange || '—'}
+المميزات: ${(p.features||[]).join(' / ') || '—'}
+ملاحظات: ${p.notes || '—'}`;
+}
+
+function buildIdeaContext(i){
+  if(!i) return '';
+  return `# الفكرة
+الزاوية: ${i.angle || '—'}
+الفكرة الرئيسية: ${i.idea || '—'}
+المشكلة: ${i.problem || '—'}
+الحل: ${i.solution || '—'}
+الجمهور: ${i.audience || '—'}`;
+}
+
+function generateFieldPrompt(kind, scenarioId, fieldId){
+  const s = getScenario(scenarioId);
+  if(!s){ toast('احفظ السيناريو أولاً'); return; }
+  const i = getIdea(s.ideaId);
+  const p = getProject(s.projectId);
+  const fieldVal = $('#'+fieldId)?.value;
+
+  const tasks = {
+    hook: `اكتب 5 هوكات قوية جداً (3 ثوانٍ) لجذب الانتباه في أول الفيديو/التغريدة.
+كل هوك سطر منفصل. عربي فصيح أو بيضاء سعودية حسب الجمهور.
+اجعلها متنوعة: مباشر / فضولي / مشكلة / فخامة. التزم بنبرة ذراع.`,
+    intro: `اكتب مقدمة (5 ثوانٍ) للفيديو تربط الهوك "${s.hook||'(لم يُكتب بعد)'}" بالجمهور المستهدف وتمهّد لعرض القيمة.`,
+    value: `اكتب فقرة "عرض القيمة" (15 ثانية) للفيديو تبرز:
+- الموقع والمميزات
+- المساحة والتقسيم
+- أبرز ميزة فريدة
+استخدم إيموجي مدروسة (📍🏠✨). أرقام واضحة لا عموميات.`,
+    boost: `اكتب فقرة "تعزيز" (10 ثوانٍ) تبني الثقة بـ:
+- ضمانات
+- خيارات تمويل
+- جودة بناء
+- أو ميزات تنافسية ملموسة`,
+    cta: `اقترح 3 صياغات لـ Call to Action قوي وواضح يدفع للتواصل، مناسب لنبرة ذراع (مهنية ودافئة بدون هايب).`,
+    urgency: `اقترح 3 صياغات لعنصر استعجال طبيعي (وحدات محدودة / عرض / موعد) بدون مبالغة أو ضغط مزعج.`,
+    'caption-instagram': `اكتب كابشن منشور إنستقرام كامل:
+- سطر افتتاحي قوي
+- 3-5 نقاط مرئية بإيموجي
+- CTA واضح
+- 5-10 هاشتاقات`,
+    'caption-x': `اكتب تغريدة (280 حرف كحد أقصى) قوية ومباشرة، أو ثريد قصير (3-5 تغريدات) إن كان المحتوى يستدعي.`
+  };
+
+  const prompt = `أنت كاتب محتوى عقاري احترافي لشركة "ذراع العقارية" في الرياض.
+
+${buildBrandContext()}
+
+${buildProjectContext(p)}
+
+${buildIdeaContext(i)}
+
+${fieldVal ? `# المسودة الحالية (إن وجدت)\n${fieldVal}\n` : ''}
+
+# المهمة
+${tasks[kind] || 'اكتب نصاً مناسباً لهذا الحقل وفق الهوية أعلاه.'}
+
+# تنبيهات
+- التزم 100% بهوية ذراع (افعل/لا تفعل أعلاه)
+- العربية أولاً، الإنجليزية فقط للمصطلحات الضرورية
+- لا hype، لا مبالغة، لا علامات تعجب متكررة
+- أرقام بدل عموميات`;
+
+  copyText(prompt, '✨ تم نسخ البرومبت — الصقه في claude.ai أو chatgpt.com');
+}
+
+function generateIdeaPrompt(ideaId){
+  const i = getIdea(ideaId);
+  if(!i) return;
+  const p = getProject(i.projectId);
+  const prompt = `أنت كاتب محتوى عقاري احترافي لذراع العقارية.
+
+${buildBrandContext()}
+
+${buildProjectContext(p)}
+
+${buildIdeaContext(i)}
+
+# المهمة
+بناءً على الفكرة أعلاه، اقترح:
+1. 5 هوكات قوية متنوعة
+2. سيناريو فيديو كامل (30-45 ثانية): مقدمة، عرض قيمة، تعزيز، CTA، استعجال
+3. كابشن إنستقرام (افتتاحية + 4 نقاط + CTA + هاشتاقات)
+4. تغريدة X (280 حرف)
+
+التزم تماماً بهوية ذراع.`;
+  copyText(prompt, '✨ تم نسخ البرومبت الكامل');
+}
+
+/* ============================================================
+   COPY / EXPORT / IMPORT
+   ============================================================ */
+async function copyText(text, msg){
+  if(!text || !text.trim()){ toast('لا يوجد محتوى'); return; }
+  try{
+    await navigator.clipboard.writeText(text);
+    toast(msg || 'تم النسخ ✓');
+    return;
+  }catch(e){}
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast(msg || 'تم النسخ ✓'); }
+  catch(e){ toast('فشل النسخ'); }
+  document.body.removeChild(ta);
+}
+
+function exportData(){
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `thiraa-system-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('تم التصدير ✓');
+}
+
+function importData(e){
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = async ev=>{
+    try{
+      const loaded = JSON.parse(ev.target.result);
+      if(!loaded.meta && !loaded.brief){ throw new Error('not valid'); }
+      // backwards-compat with old content.html export
+      if(loaded.brief && !loaded.meta){
+        toast('ملف بصيغة قديمة — سيُستورد كمشروع جديد');
+        const newProj = {
+          id: uid('p'),
+          name: loaded.brief.projectName || 'مشروع مستورد',
+          developer: loaded.brief.developer || '',
+          region: loaded.brief.region || '',
+          status: 'active',
+          notes: 'مستورد من النسخة السابقة',
+          createdAt: new Date().toISOString()
+        };
+        state.projects.unshift(newProj);
+      } else {
+        state = mergeDeep(JSON.parse(JSON.stringify(DEFAULT_STATE)), loaded);
+      }
+      await storage.set(STORAGE_KEY, JSON.stringify(state));
+      renderUserCard(); updateBadges(); router();
+      toast('تم الاستيراد ✓');
+    }catch(err){ toast('ملف غير صالح'); }
+  };
+  r.readAsText(f);
+  e.target.value = '';
+}
+
+/* ============================================================
+   START
+   ============================================================ */
+init();
+
+</script>
+</body>
+</html>
